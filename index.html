@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>性格密码 - 发现你的 MBTI 性格类型</title>
+<meta name="description" content="回答 10 道趣味问题，3 分钟解锁你的性格档案。已有 12,580 人完成测试。">
+<meta property="og:title" content="性格密码 - 发现你的 MBTI 性格类型">
+<meta property="og:description" content="回答 10 道趣味问题，3 分钟解锁你的性格档案">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://placehold.co/1200x630/ff8b66/ffffff?text=性格密码">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --primary: #a64728;
+  --primary-container: #ff8b66;
+  --secondary: #4a5ac6;
+  --bg: #fffcf7;
+  --surface-1: #fcf9f4;
+  --surface-2: #f6f3ee;
+  --surface-3: #f0eee8;
+  --text: #383835;
+  --text-secondary: #6b6b68;
+  --text-tertiary: #9b9b98;
+  --radius-xl: 48px;
+  --radius-lg: 32px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+  --shadow-ambient: 0 12px 40px rgba(56,56,53,0.06);
+  --shadow-elevated: 0 20px 60px rgba(56,56,53,0.10);
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { font-size: 16px; }
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  position: relative;
+}
+
+/* --- Screen Management --- */
+.screen {
+  display: none;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  min-height: 100dvh;
+  padding: 24px 20px;
+}
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+.screen.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Welcome Screen --- */
+.welcome {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 32px;
+  padding-top: 60px;
+  padding-bottom: 40px;
+}
+
+.hero-shapes {
+  position: relative;
+  width: 260px;
+  height: 200px;
+  margin: 0 auto;
+}
+.hero-shape {
+  position: absolute;
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite;
+}
+.hero-shape--circle-1 {
+  width: 100px; height: 100px;
+  background: linear-gradient(135deg, var(--primary-container), #ffb899);
+  top: 20px; left: 20px;
+  animation-delay: 0s;
+}
+.hero-shape--circle-2 {
+  width: 70px; height: 70px;
+  background: linear-gradient(135deg, var(--secondary), #7b88e0);
+  top: 10px; right: 30px;
+  animation-delay: -2s;
+}
+.hero-shape--circle-3 {
+  width: 50px; height: 50px;
+  background: linear-gradient(135deg, #f0c86e, #f5d98a);
+  bottom: 30px; left: 50px;
+  animation-delay: -4s;
+}
+.hero-shape--triangle {
+  width: 0; height: 0;
+  border-left: 35px solid transparent;
+  border-right: 35px solid transparent;
+  border-bottom: 60px solid var(--primary-container);
+  border-radius: 0;
+  opacity: 0.5;
+  bottom: 20px; right: 40px;
+  animation-delay: -1s;
+}
+.hero-shape--square {
+  width: 55px; height: 55px;
+  background: linear-gradient(135deg, var(--primary), #c06040);
+  border-radius: 16px;
+  top: 60px; right: 50px;
+  opacity: 0.6;
+  animation-delay: -3s;
+  transform: rotate(15deg);
+}
+.hero-shape--diamond {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, #7b88e0, var(--secondary));
+  border-radius: 10px;
+  bottom: 50px; left: 10px;
+  opacity: 0.5;
+  animation-delay: -5s;
+  transform: rotate(45deg);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-14px) rotate(var(--rot, 0deg)); }
+}
+.hero-shape--square { --rot: 15deg; }
+.hero-shape--diamond { --rot: 45deg; }
+
+.welcome-title {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.welcome-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 48px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-container));
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 8px 30px rgba(166,71,40,0.25);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(166,71,40,0.35); }
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: none;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-secondary:hover { background: var(--surface-3); }
+.btn-secondary:active { transform: scale(0.97); }
+
+.social-proof {
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.social-proof::before {
+  content: '';
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: #5cc98c;
+  border-radius: 50%;
+}
+
+/* --- Quiz Screen --- */
+.quiz {
+  padding-top: 20px;
+  gap: 24px;
+}
+
+.progress-wrapper {
+  position: sticky;
+  top: 0;
+  padding: 16px 0 12px;
+  background: var(--bg);
+  z-index: 10;
+}
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.progress-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.progress-count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-container));
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0%;
+}
+
+.question-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.question-text {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+  padding: 8px 0;
+}
+
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--surface-1);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+  -webkit-tap-highlight-color: transparent;
+  border: 2px solid transparent;
+  user-select: none;
+}
+.option-card:hover {
+  background: var(--surface-2);
+}
+.option-card:active {
+  transform: scale(0.98);
+}
+.option-card.selected {
+  background: rgba(255,139,102,0.12);
+  border-color: var(--primary-container);
+  box-shadow: 0 4px 20px rgba(166,71,40,0.10);
+}
+.option-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border-radius: 14px;
+  transition: background var(--transition);
+}
+.option-card.selected .option-icon {
+  background: rgba(255,139,102,0.2);
+}
+.option-text {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0 40px;
+  gap: 12px;
+}
+.quiz-nav .btn-secondary { flex: 0 0 auto; }
+.quiz-nav .btn-primary {
+  flex: 1;
+  max-width: 200px;
+}
+.quiz-nav .btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* slide transitions */
+.question-area.slide-out-left {
+  animation: slideOutLeft 0.3s ease forwards;
+}
+.question-area.slide-in-right {
+  animation: slideInRight 0.3s ease forwards;
+}
+.question-area.slide-out-right {
+  animation: slideOutRight 0.3s ease forwards;
+}
+.question-area.slide-in-left {
+  animation: slideInLeft 0.3s ease forwards;
+}
+
+@keyframes slideOutLeft {
+  to { opacity: 0; transform: translateX(-40px); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideOutRight {
+  to { opacity: 0; transform: translateX(40px); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* --- Result Screen --- */
+.result {
+  align-items: center;
+  gap: 32px;
+  padding-top: 40px;
+  padding-bottom: 60px;
+}
+
+.share-card {
+  width: 100%;
+  background: linear-gradient(145deg, #fff, var(--surface-1));
+  border-radius: var(--radius-xl);
+  padding: 40px 28px 32px;
+  text-align: center;
+  box-shadow: var(--shadow-elevated);
+  position: relative;
+  overflow: hidden;
+}
+.share-card::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(255,139,102,0.15), transparent 70%);
+  border-radius: 50%;
+}
+.share-card::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 140px; height: 140px;
+  background: radial-gradient(circle, rgba(74,90,198,0.10), transparent 70%);
+  border-radius: 50%;
+}
+
+.result-badge {
+  position: relative;
+  z-index: 1;
+}
+.result-type-code {
+  font-size: 3.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: linear-gradient(135deg, var(--primary), var(--primary-container));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+.result-type-name {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 4px;
+}
+.result-desc {
+  position: relative;
+  z-index: 1;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-top: 16px;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.share-card .btn-primary {
+  position: relative;
+  z-index: 1;
+  margin-top: 24px;
+  padding: 14px 36px;
+  font-size: 0.95rem;
+}
+
+.result-section {
+  width: 100%;
+}
+.result-section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+/* Trait bars */
+.traits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.trait-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.trait-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.trait-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.trait-value {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+.trait-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.trait-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0%;
+}
+.trait-fill--0 { background: linear-gradient(90deg, #e8845a, var(--primary-container)); }
+.trait-fill--1 { background: linear-gradient(90deg, var(--secondary), #7b88e0); }
+.trait-fill--2 { background: linear-gradient(90deg, #5cc98c, #7dd9a5); }
+.trait-fill--3 { background: linear-gradient(90deg, #e0a84c, #f0c86e); }
+.trait-fill--4 { background: linear-gradient(90deg, #d46b8c, #e8899e); }
+
+/* Celebrity matches */
+.celebs-grid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.celeb-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--surface-1);
+  border-radius: 999px;
+  box-shadow: var(--shadow-ambient);
+}
+.celeb-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-container), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: #fff;
+  font-weight: 700;
+}
+.celeb-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.result-footer {
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  margin-top: 8px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(56,56,53,0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+  z-index: 100;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive */
+@media (min-width: 500px) {
+  .welcome-title { font-size: 2.4rem; }
+  .question-text { font-size: 1.5rem; }
+  .share-card { padding: 48px 36px 40px; }
+  .result-type-code { font-size: 3.8rem; }
+}
+
+footer {
+  text-align: center;
+  padding: 60px 20px 40px;
+  color: #9B9B9D;
+  font-size: 13px;
+  line-height: 2.2;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Screen 1: Welcome -->
+  <div id="screen-welcome" class="screen welcome active">
+    <div class="hero-shapes">
+      <div class="hero-shape hero-shape--circle-1"></div>
+      <div class="hero-shape hero-shape--circle-2"></div>
+      <div class="hero-shape hero-shape--circle-3"></div>
+      <div class="hero-shape hero-shape--triangle"></div>
+      <div class="hero-shape hero-shape--square"></div>
+      <div class="hero-shape hero-shape--diamond"></div>
+    </div>
+    <h1 class="welcome-title">发现你的性格密码</h1>
+    <p class="welcome-subtitle">回答 10 道趣味问题，3 分钟解锁你的性格档案</p>
+    <button class="btn-primary" onclick="startQuiz()">开始测试</button>
+    <p class="social-proof">已有 12,580 人完成测试</p>
+  </div>
+
+  <!-- Screen 2: Quiz -->
+  <div id="screen-quiz" class="screen quiz">
+    <div class="progress-wrapper">
+      <div class="progress-info">
+        <span class="progress-label">性格测试</span>
+        <span class="progress-count" id="progress-count">1 / 10</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+    <div class="question-area" id="question-area">
+      <p class="question-text" id="question-text"></p>
+      <div class="options-grid" id="options-grid"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn-secondary" id="btn-prev" onclick="prevQuestion()">上一题</button>
+      <button class="btn-primary" id="btn-next" onclick="nextQuestion()" disabled>下一题</button>
+    </div>
+  </div>
+
+  <!-- Screen 3: Result -->
+  <div id="screen-result" class="screen result">
+    <div class="share-card" id="share-card">
+      <div class="result-badge">
+        <div class="result-type-code" id="result-code"></div>
+        <div class="result-type-name" id="result-name"></div>
+      </div>
+      <p class="result-desc" id="result-desc"></p>
+      <button class="btn-primary" onclick="shareResult()">分享给好友</button>
+    </div>
+
+    <div class="result-section">
+      <h3 class="result-section-title">核心特质</h3>
+      <div class="traits-list" id="traits-list"></div>
+    </div>
+
+    <div class="result-section">
+      <h3 class="result-section-title">名人同款</h3>
+      <div class="celebs-grid" id="celebs-grid"></div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn-secondary" onclick="restartQuiz()">重新测试</button>
+      <p class="result-footer">查看完整性格报告</p>
+    </div>
+
+    <footer>
+      <p>性格密码 v1.0 -- 性格测试</p>
+      <p>Maurice | maurice_wen@proton.me</p>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const questions = [
+  {
+    q: "周末你更喜欢怎么度过？",
+    options: [
+      { text: "约朋友出去聚会吃饭", icon: "\u{1F389}", scores: { E: 2 } },
+      { text: "在家看书追剧打游戏", icon: "\u{1F3E0}", scores: { I: 2 } },
+      { text: "去户外徒步或运动", icon: "\u{1F3D4}\uFE0F", scores: { E: 1, S: 1 } },
+      { text: "学一项新技能或上课", icon: "\u{1F4DA}", scores: { I: 1, N: 1 } }
+    ]
+  },
+  {
+    q: "做决定时，你更倾向于？",
+    options: [
+      { text: "分析利弊，理性权衡", icon: "\u{1F9EE}", scores: { T: 2 } },
+      { text: "跟着感觉走，听从内心", icon: "\u{1F496}", scores: { F: 2 } },
+      { text: "参考他人意见再做决定", icon: "\u{1F91D}", scores: { F: 1, E: 1 } },
+      { text: "快速决定，不喜欢犹豫", icon: "\u26A1", scores: { T: 1, J: 1 } }
+    ]
+  },
+  {
+    q: "在团队项目中，你通常扮演什么角色？",
+    options: [
+      { text: "领导者，组织大家行动", icon: "\u{1F451}", scores: { E: 2, J: 1 } },
+      { text: "创意者，提供新想法", icon: "\u{1F4A1}", scores: { N: 2 } },
+      { text: "执行者，把计划落地", icon: "\u{1F527}", scores: { S: 2, J: 1 } },
+      { text: "协调者，维护团队和谐", icon: "\u{1F54A}\uFE0F", scores: { F: 2 } }
+    ]
+  },
+  {
+    q: "面对一个全新的挑战，你的第一反应是？",
+    options: [
+      { text: "兴奋！喜欢未知的冒险", icon: "\u{1F680}", scores: { N: 2, P: 1 } },
+      { text: "谨慎分析，评估风险", icon: "\u{1F50D}", scores: { S: 1, J: 2 } },
+      { text: "找有经验的人请教", icon: "\u{1F393}", scores: { E: 1, S: 1 } },
+      { text: "先想想这件事的意义", icon: "\u{1F31F}", scores: { N: 1, F: 1 } }
+    ]
+  },
+  {
+    q: "你更喜欢哪种工作方式？",
+    options: [
+      { text: "按计划一步步执行", icon: "\u{1F4CB}", scores: { J: 2 } },
+      { text: "灵活应变，随机发挥", icon: "\u{1F3AD}", scores: { P: 2 } },
+      { text: "和团队协作讨论", icon: "\u{1F4AC}", scores: { E: 2 } },
+      { text: "独立思考，深度专注", icon: "\u{1F9D8}", scores: { I: 2 } }
+    ]
+  },
+  {
+    q: "选择旅行目的地时，你优先考虑？",
+    options: [
+      { text: "文化底蕴深厚的古城", icon: "\u{1F3DB}\uFE0F", scores: { S: 1, N: 1 } },
+      { text: "人少景美的小众秘境", icon: "\u{1F3DD}\uFE0F", scores: { I: 1, N: 1 } },
+      { text: "热闹繁华的大都市", icon: "\u{1F306}", scores: { E: 1, S: 1 } },
+      { text: "充满冒险的极限体验", icon: "\u{1FA82}", scores: { N: 1, P: 1 } }
+    ]
+  },
+  {
+    q: "朋友遇到困难向你倾诉，你会？",
+    options: [
+      { text: "认真倾听，给予情感支持", icon: "\u{1F917}", scores: { F: 2 } },
+      { text: "帮TA分析问题，提供解决方案", icon: "\u{1F4A1}", scores: { T: 2 } },
+      { text: "陪TA做些开心的事转移注意力", icon: "\u{1F3AE}", scores: { E: 1, F: 1 } },
+      { text: "给TA空间，等TA准备好再聊", icon: "\u{1F319}", scores: { I: 1, T: 1 } }
+    ]
+  },
+  {
+    q: "你的书架/收藏夹里最多的是？",
+    options: [
+      { text: "科幻/奇幻/脑洞大开的内容", icon: "\u{1F6F8}", scores: { N: 2 } },
+      { text: "实用指南/工具书/方法论", icon: "\u{1F4D6}", scores: { S: 2 } },
+      { text: "心理学/人文社科/人物传记", icon: "\u{1F9E0}", scores: { F: 1, N: 1 } },
+      { text: "新闻资讯/行业报告/数据分析", icon: "\u{1F4CA}", scores: { T: 1, S: 1 } }
+    ]
+  },
+  {
+    q: "如果可以拥有一项超能力，你选？",
+    options: [
+      { text: "读心术——理解每个人的想法", icon: "\u{1F52E}", scores: { F: 2, E: 1 } },
+      { text: "时间暂停——高效完成所有事", icon: "\u23F0", scores: { J: 2, T: 1 } },
+      { text: "瞬间移动——自由探索世界", icon: "\u2728", scores: { P: 2, N: 1 } },
+      { text: "超级智慧——解开一切谜题", icon: "\u{1F9EC}", scores: { T: 2, I: 1 } }
+    ]
+  },
+  {
+    q: "对你来说，理想的生活状态是？",
+    options: [
+      { text: "事业有成，被人认可和尊重", icon: "\u{1F3C6}", scores: { E: 1, J: 1, T: 1 } },
+      { text: "自由自在，追随内心的热爱", icon: "\u{1F98B}", scores: { P: 2, N: 1 } },
+      { text: "家庭美满，身边有爱的人", icon: "\u{1F3E1}", scores: { F: 2, S: 1 } },
+      { text: "不断成长，成为更好的自己", icon: "\u{1F331}", scores: { I: 1, N: 1, J: 1 } }
+    ]
+  }
+];
+
+const types = {
+  INTJ: { name: "战略大师", desc: "独立而有远见的思想家，善于制定长期计划并坚定执行。", traits: { "\u521B\u9020\u529B": 85, "\u793E\u4EA4\u529B": 35, "\u6267\u884C\u529B": 90, "\u6D1E\u5BDF\u529B": 95, "\u5171\u60C5\u529B": 40 }, celebs: ["马斯克", "诸葛亮"] },
+  INTP: { name: "逻辑探险家", desc: "好奇心旺盛的理论家，热爱分析复杂问题和探索新概念。", traits: { "\u521B\u9020\u529B": 92, "\u793E\u4EA4\u529B": 30, "\u6267\u884C\u529B": 55, "\u6D1E\u5BDF\u529B": 95, "\u5171\u60C5\u529B": 45 }, celebs: ["爱因斯坦", "比尔\u00B7盖茨"] },
+  ENTJ: { name: "天生指挥官", desc: "果断自信的领导者，擅长组织资源达成宏大目标。", traits: { "\u521B\u9020\u529B": 78, "\u793E\u4EA4\u529B": 85, "\u6267\u884C\u529B": 95, "\u6D1E\u5BDF\u529B": 88, "\u5171\u60C5\u529B": 42 }, celebs: ["乔布斯", "曹操"] },
+  ENTP: { name: "创新辩手", desc: "机智善辩的创新者，喜欢挑战传统、探索各种可能性。", traits: { "\u521B\u9020\u529B": 95, "\u793E\u4EA4\u529B": 82, "\u6267\u884C\u529B": 50, "\u6D1E\u5BDF\u529B": 90, "\u5171\u60C5\u529B": 55 }, celebs: ["罗永浩", "本杰明\u00B7富兰克林"] },
+  INFJ: { name: "理想主义者", desc: "安静而深刻的思想者，怀有改变世界的使命感。", traits: { "\u521B\u9020\u529B": 88, "\u793E\u4EA4\u529B": 45, "\u6267\u884C\u529B": 72, "\u6D1E\u5BDF\u529B": 95, "\u5171\u60C5\u529B": 92 }, celebs: ["甘地", "周恩来"] },
+  INFP: { name: "梦想诗人", desc: "温柔而充满想象力的理想主义者，追求真实和有意义的生活。", traits: { "\u521B\u9020\u529B": 95, "\u793E\u4EA4\u529B": 40, "\u6267\u884C\u529B": 45, "\u6D1E\u5BDF\u529B": 85, "\u5171\u60C5\u529B": 95 }, celebs: ["莎士比亚", "宫崎骏"] },
+  ENFJ: { name: "魅力导师", desc: "热情洋溢的领袖，天生懂得激励他人实现最好的自己。", traits: { "\u521B\u9020\u529B": 80, "\u793E\u4EA4\u529B": 95, "\u6267\u884C\u529B": 82, "\u6D1E\u5BDF\u529B": 85, "\u5171\u60C5\u529B": 90 }, celebs: ["奥巴马", "孔子"] },
+  ENFP: { name: "热情探索者", desc: "充满活力的创意精灵，总能发现生活中的无限可能。", traits: { "\u521B\u9020\u529B": 92, "\u793E\u4EA4\u529B": 88, "\u6267\u884C\u529B": 48, "\u6D1E\u5BDF\u529B": 80, "\u5171\u60C5\u529B": 85 }, celebs: ["罗宾\u00B7威廉姆斯", "威尔\u00B7史密斯"] },
+  ISTJ: { name: "可靠守护者", desc: "负责任且一丝不苟的实干家，是团队中最值得信赖的人。", traits: { "\u521B\u9020\u529B": 40, "\u793E\u4EA4\u529B": 45, "\u6267\u884C\u529B": 95, "\u6D1E\u5BDF\u529B": 70, "\u5171\u60C5\u529B": 55 }, celebs: ["沃伦\u00B7巴菲特", "包拯"] },
+  ISFJ: { name: "温暖守卫", desc: "贴心而忠诚的守护者，默默为身边的人创造温馨与安稳。", traits: { "\u521B\u9020\u529B": 50, "\u793E\u4EA4\u529B": 55, "\u6267\u884C\u529B": 88, "\u6D1E\u5BDF\u529B": 65, "\u5171\u60C5\u529B": 92 }, celebs: ["德蕾莎修女", "海瑞"] },
+  ESTJ: { name: "高效管理者", desc: "果断务实的组织者，擅长建立秩序和推动团队高效运转。", traits: { "\u521B\u9020\u529B": 45, "\u793E\u4EA4\u529B": 80, "\u6267\u884C\u529B": 95, "\u6D1E\u5BDF\u529B": 72, "\u5171\u60C5\u529B": 45 }, celebs: ["董明珠", "曾国藩"] },
+  ESFJ: { name: "社交暖阳", desc: "慷慨热心的社交达人，善于营造和谐融洽的人际关系。", traits: { "\u521B\u9020\u529B": 52, "\u793E\u4EA4\u529B": 95, "\u6267\u884C\u529B": 82, "\u6D1E\u5BDF\u529B": 60, "\u5171\u60C5\u529B": 90 }, celebs: ["泰勒\u00B7斯威夫特", "何炅"] },
+  ISTP: { name: "灵巧工匠", desc: "冷静善于分析的问题解决者，动手能力超强的技术达人。", traits: { "\u521B\u9020\u529B": 70, "\u793E\u4EA4\u529B": 35, "\u6267\u884C\u529B": 85, "\u6D1E\u5BDF\u529B": 80, "\u5171\u60C5\u529B": 35 }, celebs: ["贝尔\u00B7格里尔斯", "鲁班"] },
+  ISFP: { name: "自由艺术家", desc: "敏感而富有审美的创作者，用行动表达内心的热爱。", traits: { "\u521B\u9020\u529B": 90, "\u793E\u4EA4\u529B": 42, "\u6267\u884C\u529B": 55, "\u6D1E\u5BDF\u529B": 72, "\u5171\u60C5\u529B": 88 }, celebs: ["周杰伦", "莫奈"] },
+  ESTP: { name: "冒险行动派", desc: "大胆果敢的冒险家，活在当下、享受每一刻的精彩。", traits: { "\u521B\u9020\u529B": 65, "\u793E\u4EA4\u529B": 90, "\u6267\u884C\u529B": 82, "\u6D1E\u5BDF\u529B": 60, "\u5171\u60C5\u529B": 45 }, celebs: ["成龙", "杰克\u00B7马"] },
+  ESFP: { name: "快乐表演者", desc: "天生的舞台焦点，用热情和活力感染身边的每一个人。", traits: { "\u521B\u9020\u529B": 72, "\u793E\u4EA4\u529B": 95, "\u6267\u884C\u529B": 58, "\u6D1E\u5BDF\u529B": 55, "\u5171\u60C5\u529B": 82 }, celebs: ["黄渤", "玛丽莲\u00B7梦露"] }
+};
+
+const STORAGE_KEY = 'personality-quiz-state';
+let currentQuestion = 0;
+let answers = new Array(10).fill(-1);
+
+// --- Persistence ---
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ currentQuestion, answers }));
+  } catch (e) { /* ignore */ }
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const s = JSON.parse(saved);
+      if (s.answers && s.answers.length === 10) {
+        answers = s.answers;
+        currentQuestion = s.currentQuestion || 0;
+        return true;
+      }
+    }
+  } catch (e) { /* ignore */ }
+  return false;
+}
+
+function clearState() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+}
+
+// --- Screen Management ---
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active', 'visible');
+  });
+  const screen = document.getElementById(id);
+  screen.classList.add('active');
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      screen.classList.add('visible');
+    });
+  });
+}
+
+// --- Welcome ---
+function startQuiz() {
+  currentQuestion = 0;
+  answers = new Array(10).fill(-1);
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+// --- Quiz ---
+function renderQuestion(direction) {
+  const area = document.getElementById('question-area');
+
+  if (direction) {
+    const outClass = direction === 'next' ? 'slide-out-left' : 'slide-out-right';
+    const inClass = direction === 'next' ? 'slide-in-right' : 'slide-in-left';
+    area.classList.add(outClass);
+    setTimeout(() => {
+      area.classList.remove(outClass);
+      populateQuestion();
+      area.classList.add(inClass);
+      setTimeout(() => area.classList.remove(inClass), 300);
+    }, 280);
+  } else {
+    populateQuestion();
+  }
+}
+
+function populateQuestion() {
+  const q = questions[currentQuestion];
+  document.getElementById('question-text').textContent = q.q;
+  document.getElementById('progress-count').textContent = `${currentQuestion + 1} / 10`;
+  document.getElementById('progress-fill').style.width = `${((currentQuestion + 1) / 10) * 100}%`;
+
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const card = document.createElement('div');
+    card.className = 'option-card' + (answers[currentQuestion] === i ? ' selected' : '');
+    card.innerHTML = `<span class="option-icon">${opt.icon}</span><span class="option-text">${opt.text}</span>`;
+    card.addEventListener('click', () => selectOption(i));
+    grid.appendChild(card);
+  });
+
+  // Nav buttons
+  document.getElementById('btn-prev').style.visibility = currentQuestion === 0 ? 'hidden' : 'visible';
+  const btnNext = document.getElementById('btn-next');
+  btnNext.disabled = answers[currentQuestion] === -1;
+  btnNext.textContent = currentQuestion === 9 ? '查看结果' : '下一题';
+}
+
+function selectOption(idx) {
+  answers[currentQuestion] = idx;
+  saveState();
+  document.querySelectorAll('.option-card').forEach((c, i) => {
+    c.classList.toggle('selected', i === idx);
+  });
+  document.getElementById('btn-next').disabled = false;
+}
+
+function nextQuestion() {
+  if (answers[currentQuestion] === -1) return;
+  if (currentQuestion < 9) {
+    currentQuestion++;
+    saveState();
+    renderQuestion('next');
+  } else {
+    showResult();
+  }
+}
+
+function prevQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    saveState();
+    renderQuestion('prev');
+  }
+}
+
+// --- Scoring ---
+function calculateType() {
+  const scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+  answers.forEach((ansIdx, qIdx) => {
+    if (ansIdx === -1) return;
+    const optScores = questions[qIdx].options[ansIdx].scores;
+    for (const [dim, val] of Object.entries(optScores)) {
+      scores[dim] += val;
+    }
+  });
+  const code =
+    (scores.E >= scores.I ? 'E' : 'I') +
+    (scores.S >= scores.N ? 'S' : 'N') +
+    (scores.T >= scores.F ? 'T' : 'F') +
+    (scores.J >= scores.P ? 'J' : 'P');
+  return code;
+}
+
+// --- Result ---
+function showResult() {
+  clearState();
+  const code = calculateType();
+  const t = types[code];
+
+  document.getElementById('result-code').textContent = code;
+  document.getElementById('result-name').textContent = t.name;
+  document.getElementById('result-desc').textContent = t.desc;
+
+  // Traits
+  const traitsList = document.getElementById('traits-list');
+  traitsList.innerHTML = '';
+  const traitNames = Object.keys(t.traits);
+  traitNames.forEach((name, i) => {
+    const val = t.traits[name];
+    const row = document.createElement('div');
+    row.className = 'trait-row';
+    row.innerHTML = `
+      <div class="trait-header">
+        <span class="trait-name">${name}</span>
+        <span class="trait-value">${val}%</span>
+      </div>
+      <div class="trait-track">
+        <div class="trait-fill trait-fill--${i}" id="trait-fill-${i}"></div>
+      </div>`;
+    traitsList.appendChild(row);
+  });
+
+  // Celebs
+  const celebsGrid = document.getElementById('celebs-grid');
+  celebsGrid.innerHTML = '';
+  t.celebs.forEach(name => {
+    const chip = document.createElement('div');
+    chip.className = 'celeb-chip';
+    chip.innerHTML = `<div class="celeb-avatar">${name[0]}</div><span class="celeb-name">${name}</span>`;
+    celebsGrid.appendChild(chip);
+  });
+
+  showScreen('screen-result');
+
+  // Animate trait bars after screen is visible
+  setTimeout(() => {
+    traitNames.forEach((name, i) => {
+      const fill = document.getElementById(`trait-fill-${i}`);
+      if (fill) fill.style.width = `${t.traits[name]}%`;
+    });
+  }, 400);
+
+  // Save last result
+  try { localStorage.setItem('personality-quiz-result', code); } catch (e) { /* ignore */ }
+}
+
+function restartQuiz() {
+  clearState();
+  currentQuestion = 0;
+  answers = new Array(10).fill(-1);
+  showScreen('screen-welcome');
+}
+
+// --- Share ---
+async function shareResult() {
+  const code = document.getElementById('result-code').textContent;
+  const name = document.getElementById('result-name').textContent;
+  const desc = document.getElementById('result-desc').textContent;
+  const text = `我的性格密码是 ${code}（${name}）！${desc} 快来测测你的性格类型吧！`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: '性格密码测试', text, url: location.href });
+      return;
+    } catch (e) { /* fallback */ }
+  }
+  // Fallback: copy to clipboard
+  try {
+    await navigator.clipboard.writeText(text + '\n' + location.href);
+    showToast('已复制到剪贴板');
+  } catch (e) {
+    showToast('分享失败，请手动复制');
+  }
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// --- Init ---
+document.addEventListener('DOMContentLoaded', () => {
+  // Check for saved quiz progress
+  if (loadState() && answers.some(a => a !== -1)) {
+    // Resume quiz if there's progress
+    showScreen('screen-quiz');
+    renderQuestion();
+  } else {
+    showScreen('screen-welcome');
+  }
+});
+</script>
+</body>
+</html>
